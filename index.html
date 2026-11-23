@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nyarq · Portfolio</title>
+  <meta name="description" content="Python으로 AI 관련 프로그램을 만드는 nyarq의 포트폴리오">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="#top">nyarq<span>.</span></a>
+    <nav class="nav__links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <p class="hero__kicker">Hi there!</p>
+      <h1 class="hero__title">아이디어를 <em>직접 움직이는</em><br>프로그램으로 만듭니다.</h1>
+      <p class="hero__bio">Python을 주력으로 AI 관련 프로그램들을 만들고 있습니다.<br>AI와 서브컬쳐를 좋아하고 기술들을 모듈화해 합치는 것이 특기입니다.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="https://github.com/nyarq" target="_blank" rel="noopener">Github</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section__title"><span>01</span> About <small>(Skills)</small></h2>
+      <div class="about">
+        <p>
+          만들고 싶은 프로그램은 직접 구현해 보는 편이며, <strong>Python</strong>을 주력 개발 언어로 사용하고 있습니다. 웹사이트나 게임 개발도 가능하고, 특히 <strong>LLM(Local, API)을 활용해 사용자와 자연스럽게 소통하는 프로그램을 만드는 데 가장 자신 있습니다.</strong>
+        </p>
+        <div>
+          <ul class="skills">
+            <li>Python</li><li>C#</li><li>MySQL</li><li>JavaScript</li>
+            <li>HTML</li><li>CSS</li><li>OpenCV</li><li>MediaPipe</li><li>Ollama</li><li>DBeaver</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section__title"><span>02</span> Projects</h2>
+      <div class="featured" id="featured-wrap" hidden>
+        <h3 class="sub-title">대표작</h3>
+        <div class="featured__grid" id="featured"></div>
+      </div>
+      <h3 class="sub-title" id="all-title" hidden>전체 프로젝트</h3>
+      <div class="toolbar" id="toolbar">
+        <div class="filters" id="filters" role="toolbar" aria-label="기술 스택 필터"></div>
+        <div class="selects">
+          <select class="select" id="year-filter" aria-label="년도 필터"></select>
+          <select class="select" id="sort" aria-label="정렬">
+            <option value="new">최신순</option>
+            <option value="old">오래된순</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="empty__icon" aria-hidden="true">✦</span>
+        <p id="empty-text"></p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2 class="section__title"><span>03</span> Contact</h2>
+      <p>프로젝트에 대한 질문이나 제안은 언제든 환영합니다.</p>
+      <div class="hero__cta"> 
+        <a class="btn btn--primary" href="https://github.com/nyarq" target="_blank" rel="noopener">Github @nyarq</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> nyarq</footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal__close" id="modal-close" aria-label="닫기">×</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script src="guard.js"></script>
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
