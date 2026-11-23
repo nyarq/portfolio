@@ -4,7 +4,10 @@
  *  1. F12, 소스 보기, 오른쪽 클릭 같은 흔한 경로를 막아요.
  *  2. 개발자 도구가 열리면 감지해요.
  *  3. 누군가 페이지 글자나 요소를 바꾸면(개발자 도구로 수정 등) 감지해요.
- *  → 2·3이 감지되면 화면 내용을 지우고 REDIRECT_URL 로 바로 이동시켜요.
+ *  4. ALLOWED_HOSTS 가 아닌 주소(저장한 파일, 다른 서버)나 다른 사이트의 iframe 안에서 열리면 감지해요.
+ *  → 2·3·4가 감지되면 화면 내용을 지우고 REDIRECT_URL 로 바로 이동시켜요.
+ *
+ * ※ 사이트 주소를 바꾸면 ALLOWED_HOSTS 도 꼭 같이 바꾸세요. 안 그러면 내 사이트에서도 튕겨 나가요.
  *
  * 브라우저에 보이는 내용은 이미 방문자 컴퓨터로 내려받아진 상태라 100% 막을 수는 없어요.
  * 진짜 비밀(API 키, 개인정보 등)은 사이트 파일에 절대 넣지 마세요.
@@ -25,7 +28,18 @@
     kicked = true;
     mutationObserver?.disconnect();
     document.documentElement.innerHTML = "";
+    if (window.top !== window.self) {
+      try { window.top.location.replace(REDIRECT_URL); return; } catch { /* 다른 사이트 iframe 이면 막혀요 */ }
+    }
     location.replace(REDIRECT_URL);
+  }
+
+  // ---------- 0. 정해 둔 주소에서만 열리게 ----------
+  // 저장해 간 파일(file://), 다른 서버, 다른 사이트의 iframe 안에서 열리면 바로 튕겨 내요.
+  const ALLOWED_HOSTS = ["nyarqportfolio.in-out.kr"];
+  if (!ALLOWED_HOSTS.includes(location.hostname) || window.top !== window.self) {
+    kick();
+    return;
   }
 
   // ---------- 1. 단축키·오른쪽 클릭 막기 ----------
