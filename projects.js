@@ -16,6 +16,8 @@
  *   links    : [{ label: "GitHub", url: "https://..." }] (선택)
  *   featured : 1, 2, 3 을 적으면 Projects 맨 위 '대표작' 칸에 그 순서로 크게 보여요 (선택, 최대 3개)
  *              대표작도 아래 '전체 프로젝트' 목록에는 그대로 나와요
+ *   en       : 영어 화면(EN)에서 보일 내용 (선택). title, summary, details, features, category 를
+ *              적을 수 있고, 빠진 항목은 한국어가 그대로 보여요
  *
  * ---- 템플릿 ----
  *  {
@@ -30,7 +32,13 @@
  *    image: "",
  *    icon: "🚀",
  *    links: [{ label: "GitHub", url: "https://github.com/nyarq/..." }],
- *    featured: false
+ *    featured: false,
+ *    en: {
+ *      title: "Project name",
+ *      summary: "One-line summary",
+ *      details: ["First paragraph", "Second paragraph"],
+ *      features: ["Feature 1", "Feature 2"]
+ *    }
  *  },
  */
 const PROJECTS = [
@@ -49,6 +57,21 @@ const PROJECTS = [
       "멀티클래스 세그멘테이션 + CLAHE + 4톤 양자화로 컷신 스타일 렌더링",
       "잉크 번짐·유리 파편 파티클 애니메이션"
     ],
+    en: {
+      title: "Persona 3 Evoker Webcam Effect",
+      summary: "A real-time webcam effect: make a finger gun, hold it to your temple, and the screen turns into a game cutscene",
+      details: [
+        "A program that recreates the 'Evoker' scene from Persona 3 with a webcam. Make a gun with your index finger and thumb and hold it to your temple for 3 seconds to aim, then flick your hand upward to fire.",
+        "The moment you fire, the screen switches to a blue four-tone cutscene style, blue ink and glass shards burst from the opposite side of your head, and the frame freezes on that scene.",
+        "MediaPipe tracks the hands and face, and a selfie segmentation model separates the background, skin and hair so each region gets its own tone."
+      ],
+      features: [
+        "Finger-gun gesture and 'flick' detection with MediaPipe Hands",
+        "Correction logic that still counts a shot when fast motion breaks hand tracking",
+        "Cutscene-style rendering with multiclass segmentation + CLAHE + four-tone quantization",
+        "Ink-splash and glass-shard particle animation"
+      ]
+    },
     stack: ["Python", "OpenCV", "MediaPipe", "NumPy"],
     category: "AI",
     year: 2026,
@@ -72,6 +95,22 @@ const PROJECTS = [
       "VOICEVOX 일본어 음성 합성",
       "pyvts로 VTube Studio 핫키를 호출해 8가지 행동 재생"
     ],
+    en: {
+      title: "AI Cat Friend 'Kkami'",
+      summary: "An AI friend: talk to it and GPT replies while a Live2D cat character reacts with a Japanese voice and actions",
+      details: [
+        "An AI friend program that recognizes your speech from the microphone, sends it to GPT, and plays the character Kkami's reply in a Japanese voice. The action chosen with each reply (yawning, grooming, hissing and more) plays on a Live2D model in VTube Studio.",
+        "A character prompt sets the tone and personality, and replies come back in a 'Korean / Japanese / action' format that is then parsed. The Korean text is shown on screen, and the Japanese is synthesized with VOICEVOX and played aloud.",
+        "Conversations are stored in a FAISS vector DB, and similar memories are pulled into the prompt, so it remembers things you told it earlier, like your name."
+      ],
+      features: [
+        "Real-time Korean speech recognition with RealtimeSTT (Whisper)",
+        "Korean and Japanese replies at once with GPT-4 Turbo + a character prompt",
+        "Long-term conversation memory with LangChain + FAISS",
+        "Japanese speech synthesis with VOICEVOX",
+        "Eight actions played by calling VTube Studio hotkeys through pyvts"
+      ]
+    },
     stack: ["Python", "OpenAI API", "LangChain", "FAISS", "VOICEVOX", "VTube Studio"],
     category: "AI",
     year: 2025,
@@ -94,6 +133,20 @@ const PROJECTS = [
       "pyvts로 VTube Studio 연결·인증, 감정별 핫키 실행",
       "입 모양 파라미터로 립싱크 실험"
     ],
+    en: {
+      title: "AI Character Voice Pipeline (Prototype)",
+      summary: "The first skeleton of an AI character, linking speech recognition → speech synthesis → Live2D expressions",
+      details: [
+        "A prototype built before Kkami, making and connecting each part a talking AI character needs, one at a time.",
+        "It turns microphone input into text, voices the reply with VOICEVOX, and applies an expression that matches the emotion to a VTube Studio model. I also experimented with lip sync by controlling the mouth parameter directly."
+      ],
+      features: [
+        "Korean speech recognition with RealtimeSTT (CUDA)",
+        "Speech synthesis and playback through the local VOICEVOX API",
+        "Connecting and authenticating to VTube Studio with pyvts, and triggering hotkeys per emotion",
+        "Lip-sync experiments using the mouth parameter"
+      ]
+    },
     stack: ["Python", "VOICEVOX", "VTube Studio", "pygame"],
     category: "AI",
     year: 2025,
@@ -115,6 +168,19 @@ const PROJECTS = [
       "Modelfile로 대화 템플릿·종료 토큰 직접 정의",
       "시스템 프롬프트로 응답 언어와 길이 조절"
     ],
+    en: {
+      title: "Local LLM Setup (Ollama)",
+      summary: "Running a quantized GGUF model on Ollama to make a Korean chatbot that works offline on my own PC",
+      details: [
+        "To build an LLM that runs right on my computer without an API, I registered a Q5_K_M-quantized GGUF model (about 7.6 GB) with Ollama.",
+        "In the Modelfile I defined the chat template and stop tokens for the model myself, and used a system prompt so it answers briefly in Korean."
+      ],
+      features: [
+        "Running a GGUF (Q5_K_M) quantized model locally",
+        "Chat template and stop tokens defined in a Modelfile",
+        "Response language and length controlled with a system prompt"
+      ]
+    },
     stack: ["Ollama", "GGUF", "LLM"],
     category: "AI",
     year: 2025,
@@ -135,6 +201,19 @@ const PROJECTS = [
       "검색한 문맥을 프롬프트에 넣어 GPT-4로 답변 생성",
       "질문 키워드로 문서 검색 / 웹 검색 분기"
     ],
+    en: {
+      title: "RAG Q&A + Web Search Routing",
+      summary: "A RAG setup that answers from stored documents (FAISS) or a web search, depending on the question",
+      details: [
+        "To let an LLM answer questions about things it doesn't know, I built a RAG (retrieval-augmented generation) setup that runs a vector search over stored documents and adds the results to the prompt.",
+        "I designed it so that questions needing fresh information, such as ones with 'today' or 'recently', are routed to a web search instead of the document search."
+      ],
+      features: [
+        "OpenAI embeddings + FAISS vector search",
+        "Answers generated by GPT-4 with the retrieved context in the prompt",
+        "Routing between document search and web search by question keywords"
+      ]
+    },
     stack: ["Python", "LangChain", "FAISS", "OpenAI API"],
     category: "AI",
     year: 2025,

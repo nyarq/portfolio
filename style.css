@@ -21,6 +21,8 @@ body {
   color: var(--text);
   font-family: var(--sans);
   line-height: 1.7;
+  word-break: keep-all;      /* 한글이 단어 중간에서 줄바꿈되지 않게 */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -38,7 +40,15 @@ em { font-style: normal; color: var(--accent); }
 .nav__logo { font-family: var(--mono); font-weight: 700; font-size: 18px; }
 .nav__logo span { color: var(--spark); }
 .nav__links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+.nav__links { align-items: center; }
 .nav__links a:hover { color: var(--text); }
+.lang { display: flex; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.lang button {
+  font: inherit; font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+  padding: 3px 9px; border: none; border-radius: 999px; color: var(--muted); background: transparent;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { color: var(--ground); background: var(--accent); }
 
 main, .footer { width: min(1080px, 100% - 32px); margin: 0 auto; }
 
@@ -221,6 +231,12 @@ main, .footer { width: min(1080px, 100% - 32px); margin: 0 auto; }
   .featured__grid { grid-template-columns: repeat(2, 1fr); }
   .feature:first-child { grid-column: 1 / -1; }
   .feature:first-child .thumb { aspect-ratio: 21 / 9; }
+}
+
+@media (max-width: 480px) {
+  .nav__logo { font-size: 16px; }
+  .nav__links { gap: 10px !important; font-size: 13px; }
+  .lang button { padding: 3px 7px; font-size: 11px; }
 }
 
 @media (max-width: 760px) {
