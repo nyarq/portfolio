@@ -17,7 +17,7 @@
  */
 (() => {
   // 감지되면 이동할 주소
-  const REDIRECT_URL = "https://chzzk.naver.com/792acf9ca28b42918710327e14b06b68";
+  const REDIRECT_URL = "https://chzzk.naver.com/32fb866e323242b770cdc790f991a6f6";
 
   let kicked = false;
   let mutationObserver = null;
