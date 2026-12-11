@@ -206,6 +206,16 @@ main, .footer { width: min(1080px, 100% - 32px); margin: 0 auto; }
 .features { list-style: none; display: grid; gap: 8px; color: var(--muted); }
 .features li { padding-left: 20px; position: relative; }
 .features li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+.modal__content h4 { font-size: 15px; margin: 20px 0 8px; }
+.modal__content .features + p, .modal__content .code + p { margin-top: 12px; }
+.code {
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--text);
+  background: var(--ground); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; margin: 4px 0 14px; overflow-x: auto; white-space: pre;
+}
+.shot { margin: 6px 0 16px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.shot figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
 .modal__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .contact p { color: var(--muted); }

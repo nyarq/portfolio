@@ -6,7 +6,7 @@
  *   <strong>, <em>, <br> 같은 태그도 그대로 쓸 수 있어요.
  * - aria-label(화면 읽기 프로그램용 설명)은 data-i18n-aria="키" 로 바꿔요.
  * - ui 는 main.js 가 직접 만드는 문장(필터 버튼, 상세 창 제목 등)이에요.
- * - 프로젝트의 영어 내용은 projects.js 의 각 프로젝트 en 에 적어요.
+ * - 프로젝트의 영어 내용은 projects/ 폴더의 각 프로젝트 파일 en 에 적어요.
  */
 const I18N = {
   en: {
@@ -29,8 +29,8 @@ const I18N = {
     ko: {
       all: "전체",
       allYears: "전체 년도",
-      emptyNone: "조건에 맞는 프로젝트가 아직 없어요.",
-      emptySoon: "프로젝트를 준비하고 있어요. 곧 올라올 예정이에요!",
+      emptyNone: "조건에 맞는 프로젝트가 아직 없습니다.",
+      emptySoon: "프로젝트를 준비하고 있습니다. 곧 올라올 예정입니다!",
       features: "주요 기능",
       stack: "사용 기술"
     },

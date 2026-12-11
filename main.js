@@ -87,13 +87,13 @@ function cardBody(p) {
         </div>`;
 }
 
-const projects = [...PROJECTS];
+const projects = [...(window.PROJECTS || [])];
 const yearSelect = document.getElementById("year-filter");
 const sortSelect = document.getElementById("sort");
 const state = { stack: "", year: "", sort: "new" };
 let currentId = null;
 
-// Projects from the same year keep the order they have in projects.js.
+// Projects from the same year keep the order of their <script> tags in index.html.
 function visibleProjects() {
   const dir = state.sort === "old" ? 1 : -1;
   return projects
@@ -172,6 +172,21 @@ yearSelect.addEventListener("change", () => { state.year = yearSelect.value; ren
 sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; renderCards(); });
 
 // ---------- 상세 창 ----------
+// sections: [{ title, blocks }] — 블록은 문자열(문단), { sub }(소제목), { list: [] }, { code }, { img, caption }
+function block(b) {
+  if (typeof b === "string") return `<p>${esc(b)}</p>`;
+  if (b.sub) return `<h4>${esc(b.sub)}</h4>`;
+  if (b.list) return `<ul class="features">${b.list.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`;
+  if (b.code) return `<pre class="code"><code>${esc(b.code)}</code></pre>`;
+  if (b.img) return `<figure class="shot"><img src="${esc(b.img)}" alt="${esc(b.caption || "")}" loading="lazy">${
+    b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+  return "";
+}
+
+function sectionsHTML(list) {
+  return (list || []).map(s => `<h3>${esc(s.title)}</h3>${(s.blocks || []).map(block).join("")}`).join("");
+}
+
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
@@ -190,6 +205,7 @@ function openProject(id) {
       <h2 id="modal-title">${esc(tr(p, "title"))}</h2>
       ${(tr(p, "details") || [tr(p, "summary")]).map(d => `<p>${esc(d)}</p>`).join("")}
       ${features}
+      ${sectionsHTML(tr(p, "sections"))}
       <h3>${esc(ui("stack"))}</h3>
       ${tags(p.stack)}
       ${links}

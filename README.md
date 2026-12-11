@@ -5,18 +5,19 @@
 ```
 portfolio_site/
 ├─ index.html    소개 문구, About, Skills, Contact
-├─ projects.js   ← 프로젝트 목록 (여기만 고치면 돼요)
+├─ projects/     ← 프로젝트 파일 (한 프로젝트 = 파일 하나, 예: matching_site.js)
 ├─ main.js       카드·필터·대표작·상세 창 동작
 ├─ guard.js      개발자 도구·페이지 변경 감지
 ├─ style.css     디자인
-└─ images/       프로젝트 대표 이미지 넣는 곳
+└─ images/       프로젝트 사진 (프로젝트별 폴더, 예: images/matching_site/)
 ```
 
 ## 프로젝트 추가하기
 
-1. `projects.js`의 `PROJECTS` 배열에 템플릿을 복사해 붙여 넣고 내용을 바꿔요.
-2. 스크린샷이나 GIF는 `images/`에 넣고 `image: "images/파일이름.png"`로 적어요.
-3. `featured: 1`, `2`, `3`을 주면 '대표작' 칸에 그 순서로 보여요.
+1. `projects/README.md`의 템플릿으로 `projects/영문_이름.js` 파일을 만들어요.
+2. 사진은 `images/영문_이름/`에 넣고 `images/영문_이름/파일이름.png`로 적어요.
+3. `index.html` 맨 아래에 `<script src="projects/영문_이름.js"></script>` 줄을 추가해요.
+4. `featured: 1`, `2`, `3`을 주면 '대표작' 칸에 그 순서로 보여요.
 
 ## 배포 (Cloudflare Pages)
 
