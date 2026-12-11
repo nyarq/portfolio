@@ -272,5 +272,6 @@
   links: [
     { label: "사이트 열기", url: "https://domitory-match.in-out.kr/" },
     { label: "GitHub", url: "https://github.com/nyarq/matching_site" }
-  ]
+  ],
+  featured: 3
 });

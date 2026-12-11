@@ -32,6 +32,5 @@
   year: 2025,
   image: "",
   icon: "🎙️",
-  links: [],
-  featured: 3
+  links: []
 });
